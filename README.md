@@ -1,42 +1,78 @@
-# Hi, I'm Libert Kanojerera 👋
+# Libert Kanojerera
 
 **Data & Analytics Engineer · Data Governance · Healthcare & Pharmaceutical Supply Chain**
 
-I build governed data platforms that people can trust: from raw source data through validated pipelines to the dashboards and models that decision-makers actually use. For sixteen years I did this for national public health supply chains serving 1,800+ health facilities, and I am now completing an **MS in Business Analytics & Artificial Intelligence** at American University's Kogod School of Business (STEM-designated, December 2026).
+I build data platforms people can trust: from source APIs and databases, through tested and reconciled pipelines, to the dashboards and models that decision-makers use.
 
-- 🔭 **Currently:** building my Kogod capstone (coming later this term) and extending a medallion data platform on Azure Databricks
-- 🌱 **Learning:** dbt, Snowflake, Dagster, and production RAG patterns
-- 🤝 **Open to:** analytics engineering, data engineering, and BI roles in consulting, healthcare, biotech, and pharmaceutical organizations
-- 📫 **Reach me:** [LinkedIn](https://www.linkedin.com/in/kanojerera) · kanojerera@gmail.com
+For sixteen years I built and ran the information systems behind Zimbabwe's national public health supply chains. That work included integrating four national systems over HL7/FHIR across 1,800+ health facilities, an eLMIS now used at 1,200 facilities, an ERP upgrade to Dynamics 365 Business Central, and the logistics software behind a program that won a Grand Prize in the inaugural USAID Science & Technology Pioneers Prize.
 
----
+I'm completing a STEM-designated **MS in Business Analytics & Artificial Intelligence** at American University's Kogod School of Business (December 2026). I also hold an MBA and a BSc in Electrical Engineering.
 
-## 📂 Portfolio
-
-| Project | What it shows | Stack |
-|---|---|---|
-| **[MS Capstone](https://github.com/LibertyKanojerera/analytics-portfolio/tree/main/capstone)** *(in progress, Fall 2026)* | End-to-end analytics project for my Kogod capstone | To be added |
-| **[PAH Specialty Therapeutics Analytics Platform](https://github.com/LibertyKanojerera/analytics-portfolio/tree/main/projects/pah-specialty-therapeutics-platform)** | Bronze/Silver/Gold medallion platform on CMS Medicare Part D data, survival modeling of therapy persistence, Power BI semantic model, six Architecture Decision Records | Azure Databricks · Delta Lake · Unity Catalog · PySpark · lifelines · Power BI |
-| **[360-WAW Educational Management System](https://github.com/LibertyKanojerera/analytics-portfolio/tree/main/projects/360-waw-edu-platform)** | Multi-tenant platform design with 8-role RBAC, append-only audit trail, and a fairness-audited ML recommendation pipeline | Python · SQL · ML fairness auditing |
-
-➡️ **Full portfolio:** [github.com/LibertyKanojerera/analytics-portfolio](https://github.com/LibertyKanojerera/analytics-portfolio)
+- **Looking for:** data engineering, analytics engineering, AI/ML engineering and data or solutions architecture roles, especially in healthcare, life sciences, pharma and consulting
+- **Based in:** Arlington, VA (Washington, DC area)
+- **Portfolio site:** [libertykanojerera.github.io](https://libertykanojerera.github.io)
+- **Contact:** [LinkedIn](https://www.linkedin.com/in/kanojerera) · kanojerera@gmail.com
 
 ---
 
-## 🛠️ Toolkit
+## Featured projects
 
-**Data engineering:** Azure Databricks (Spark, Auto Loader, Delta Lake) · Unity Catalog · ADLS Gen2 · SQL Server · PostgreSQL · ETL/ELT · Azure DevOps · Docker
+### [PAH Analytics Platform: AWS, dbt and Terraform](https://github.com/LibertyKanojerera/pah-platform-snowflake-dbt-dagster) *(in progress)*
 
-**Analytics & modeling:** Python (pandas, scikit-learn, lifelines) · R (tidyverse, caret) · Power BI (DAX, semantic modeling) · Tableau · Streamlit · forecasting · survival analysis
+An analytics platform for Pulmonary Arterial Hypertension therapies, rebuilt on AWS and dbt from an earlier Azure Databricks version. It uses public CMS Medicare Part D data and a synthetic patient cohort.
 
-**Governance & standards:** RBAC design · data lineage · GS1 product master data · HL7/FHIR interoperability · SOPs and CAPA
+- **Ingestion:** Python ingestion from three source types: a paginated CMS REST API, the rate-limited NPPES registry (token-bucket throttling), and Postgres extracted incrementally on a watermark. It lands provenance-stamped Parquet on S3 behind commit manifests. Integration tests rerun every load to prove it is idempotent.
+- **Modeling:** 14 dbt models on DuckDB, including a Type 2 prescriber dimension and two incremental facts.
+- **Testing:** 188 data tests and 11 unit tests reconcile every layer from landing to marts. Singular tests encode the bounds on CMS beneficiary suppression, and `dbt_expectations` tests catch distribution drift. Mutation checks prove the key tests fail when the models break.
+- **Infrastructure:** Terraform for S3, IAM and Secrets Manager. GitHub Actions authenticates to AWS through OIDC federation, so CI holds no long-lived credentials.
+- **Documentation:** architecture decision records for every non-obvious call. Snowflake and Dagster stages come next.
 
-**AI:** Retrieval-augmented generation (RAG) · Microsoft Foundry · Azure AI Fundamentals certified
+`Python` `dbt Core` `DuckDB` `AWS` `Terraform` `GitHub Actions` `Parquet` `pytest` `sqlfluff`
+
+### [AI Use Case Intake & Risk Check](https://github.com/LibertyKanojerera/ai-usecase-intake)
+
+An intake and risk review tool for AI use cases. A config-driven rubric maps to the NIST AI RMF and screens for EU AI Act exposure.
+
+- **Guardrails:** Deterministic rules set a minimum risk tier that the model can raise but never lower. Personal data is masked with Microsoft Presidio before any model call. The audit log is insert-only.
+- **Evaluation:** tested on 11 synthetic requests whose expected tiers were set before any code was written. Rules alone matched 10 of 11, and a prompt-injection attempt could not move the rules floor. The project has 171 automated tests.
+
+`Python` `Streamlit` `Claude API` `Presidio` `SQLite`
+
+### [RatGuard DC](https://github.com/LibertyKanojerera/RatGuard-DC)
+
+A forecasting and decision tool that predicts next-quarter rat complaints across about 570 DC census block groups, built from DC 311 requests, ArcGIS open data and weather.
+
+- **Validation:** XGBoost Poisson models validated out of time with a purge gap and bootstrap confidence intervals. The top 10% of flagged areas captured 36.9% of next-quarter requests.
+- **Explainability and equity:** SHAP drivers become plain-language fix plans, and an equity audit looks for under-reporting.
+- **Honest reporting:** the project documents what the model *doesn't* add over a naive baseline.
+
+`Python` `XGBoost` `SHAP` `GeoPandas` `Streamlit`
+
+### More
+
+- **[PneumaQuery](https://github.com/LibertyKanojerera/PneumaQuery):** an AI digital twin for monitoring post-transplant patients. A Random Forest risk classifier had zero high-risk patients misclassified as low-risk, and Salesforce alerts were sent over OAuth2.
+- **PAH platform on Azure Databricks** (the original build): a Bronze/Silver/Gold medallion platform with Unity Catalog, survival modeling of therapy persistence (Kaplan-Meier, Cox), and a Power BI semantic model.
+- **Mortgage denial prediction (HMDA 2024):** a team project comparing classifiers on 90,957 Virginia applications, with fair-lending checks for outcome leakage and race proxies.
 
 ---
 
-## 🏅 Recognition
+## Toolkit
 
-- **Grand Prize**, USAID Science & Technology Pioneers Prize (2014), for DTTU logistics software
+**Data engineering:** Python · SQL · dbt Core · DuckDB · Azure Databricks (Spark, Delta Lake, Unity Catalog) · AWS (S3, IAM, Secrets Manager) · Terraform · Parquet · PostgreSQL · SQL Server · Docker · GitHub Actions · Azure DevOps
+
+**Analytics and ML:** pandas · scikit-learn · XGBoost · SHAP · lifelines · R (tidyverse, caret, glmnet) · forecasting · survival analysis · Power BI (DAX) · Tableau · Streamlit
+
+**Applied AI and governance:** RAG · Claude API with structured outputs · Microsoft Foundry · NIST AI RMF · EU AI Act screening · ML fairness auditing
+
+**Health data and enterprise systems:** HL7/FHIR · GS1 master data · eLMIS · Dynamics 365 Business Central · DHIS2 · GxP validation (IQ/OQ/PQ)
+
+**Certifications:** Azure AI Fundamentals · ITIL 4 Foundation
+
+---
+
+## Recognition
+
+- **Grand Prize**, inaugural USAID Science & Technology Pioneers Prize (2014), for Delivery Team Topping Up; I developed and owned the program's Top Up logistics software
 - **3rd Place**, Stevan Holmberg AI & Healthcare Innovation Competition, American University (2026)
-- **3rd Place**, Veloric Entrepreneurship AI Challenge (2025)
+- **3rd Place (team)**, Veloric Center AI-Driven Sustainable Communities Impact Challenge (2025)
+- **Selected participant**, United Therapeutics SLED innovation program (2026)
