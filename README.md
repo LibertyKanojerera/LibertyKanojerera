@@ -1,6 +1,6 @@
 # Hi, I'm Libert Kanojerera 👋
 
-**Analytics Engineer · Data Governance · Healthcare & Pharmaceutical Supply Chain**
+**Data & Analytics Engineer · Data Governance · Healthcare & Pharmaceutical Supply Chain**
 
 I build governed data platforms that people can trust: from raw source data through validated pipelines to the dashboards and models that decision-makers actually use. For sixteen years I did this for national public health supply chains serving 1,800+ health facilities, and I am now completing an **MS in Business Analytics & Artificial Intelligence** at American University's Kogod School of Business (STEM-designated, December 2026).
 
