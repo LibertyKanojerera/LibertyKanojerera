@@ -10,7 +10,7 @@ I'm completing a STEM-designated **MS in Business Analytics & Artificial Intelli
 
 - **Looking for:** data engineering, analytics engineering, AI/ML engineering and data or solutions architecture roles, especially in healthcare, life sciences, pharma and consulting
 - **Based in:** Arlington, VA (Washington, DC area)
-- **Portfolio site:** [libertykanojerera.github.io](https://libertykanojerera.github.io)
+- **Portfolio site:** [libertykanojerera.github.io](https://libertykanojerera.github.io) · [Résumé (PDF)](https://libertykanojerera.github.io/Libert_Kanojerera_Resume.pdf)
 - **Contact:** [LinkedIn](https://www.linkedin.com/in/kanojerera) · kanojerera@gmail.com
 
 ---
@@ -38,7 +38,7 @@ An intake and risk review tool for AI use cases. A config-driven rubric maps to 
 
 `Python` `Streamlit` `Claude API` `Presidio` `SQLite`
 
-### [RatGuard DC](https://github.com/LibertyKanojerera/RatGuard-DC)
+### [RatGuard DC](https://github.com/LibertyKanojerera/RatGuard-DC) · [live app](https://ratguard.streamlit.app/)
 
 A forecasting and decision tool that predicts next-quarter rat complaints across about 570 DC census block groups, built from DC 311 requests, ArcGIS open data and weather.
 
