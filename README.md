@@ -17,17 +17,18 @@ I'm completing a STEM-designated **MS in Business Analytics & Artificial Intelli
 
 ## Featured projects
 
-### [PAH Analytics Platform: AWS, dbt and Terraform](https://github.com/LibertyKanojerera/pah-platform-snowflake-dbt-dagster) *(in progress)*
+### [PAH Analytics Platform: AWS, dbt and Dagster](https://github.com/LibertyKanojerera/pah-platform-snowflake-dbt-dagster) *(in progress)*
 
 An analytics platform for Pulmonary Arterial Hypertension therapies, rebuilt on AWS and dbt from an earlier Azure Databricks version. It uses public CMS Medicare Part D data and a synthetic patient cohort.
 
 - **Ingestion:** Python ingestion from three source types: a paginated CMS REST API, the rate-limited NPPES registry (token-bucket throttling), and Postgres extracted incrementally on a watermark. It lands provenance-stamped Parquet on S3 behind commit manifests. Integration tests rerun every load to prove it is idempotent.
 - **Modeling:** 14 dbt models on DuckDB, including a Type 2 prescriber dimension and two incremental facts.
 - **Testing:** 188 data tests and 11 unit tests reconcile every layer from landing to marts. Singular tests encode the bounds on CMS beneficiary suppression, and `dbt_expectations` tests catch distribution drift. Mutation checks prove the key tests fail when the models break.
+- **Orchestration:** Dagster software-defined assets. Four extraction assets, one per landing table, feed the dbt models through `dagster-dbt`, with lineage read from the dbt manifest rather than kept by hand. 146 of the dbt tests run as asset checks, and versioned instance config queues runs one at a time around DuckDB's single-writer limit.
 - **Infrastructure:** Terraform for S3, IAM and Secrets Manager. GitHub Actions authenticates to AWS through OIDC federation, so CI holds no long-lived credentials.
-- **Documentation:** architecture decision records for every non-obvious call. Snowflake and Dagster stages come next.
+- **Documentation:** architecture decision records for every non-obvious call. The Snowflake stage comes next.
 
-`Python` `dbt Core` `DuckDB` `AWS` `Terraform` `GitHub Actions` `Parquet` `pytest` `sqlfluff`
+`Python` `dbt Core` `Dagster` `DuckDB` `AWS` `Terraform` `GitHub Actions` `Parquet` `pytest` `sqlfluff`
 
 ### [AI Use Case Intake & Risk Check](https://github.com/LibertyKanojerera/ai-usecase-intake)
 
@@ -58,7 +59,7 @@ A forecasting and decision tool that predicts next-quarter rat complaints across
 
 ## Toolkit
 
-**Data engineering:** Python · SQL · dbt Core · DuckDB · Azure Databricks (Spark, Delta Lake, Unity Catalog) · AWS (S3, IAM, Secrets Manager) · Terraform · Parquet · PostgreSQL · SQL Server · Docker · GitHub Actions · Azure DevOps
+**Data engineering:** Python · SQL · dbt Core · Dagster · DuckDB · Azure Databricks (Spark, Delta Lake, Unity Catalog) · AWS (S3, IAM, Secrets Manager) · Terraform · Parquet · PostgreSQL · SQL Server · Docker · GitHub Actions · Azure DevOps
 
 **Analytics and ML:** pandas · scikit-learn · XGBoost · SHAP · lifelines · R (tidyverse, caret, glmnet) · forecasting · survival analysis · Power BI (DAX) · Tableau · Streamlit
 
@@ -75,4 +76,3 @@ A forecasting and decision tool that predicts next-quarter rat complaints across
 - **Grand Prize**, inaugural USAID Science & Technology Pioneers Prize (2014), for Delivery Team Topping Up; I developed and owned the program's Top Up logistics software
 - **3rd Place**, Stevan Holmberg AI & Healthcare Innovation Competition, American University (2026)
 - **3rd Place (team)**, Veloric Center AI-Driven Sustainable Communities Impact Challenge (2025)
-- **Selected participant**, United Therapeutics SLED innovation program (2026)
