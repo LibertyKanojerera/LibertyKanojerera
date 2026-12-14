@@ -30,6 +30,15 @@ An analytics platform for Pulmonary Arterial Hypertension therapies, rebuilt on 
 
 `Python` `dbt Core` `Dagster` `DuckDB` `AWS` `Terraform` `GitHub Actions` `Parquet` `pytest` `sqlfluff`
 
+### [Vital Signals: Medicare Part D Spending Review](https://vitalsignals.shinyapps.io/vital-signals-cp7/) · MS capstone (team of three)
+
+A decision-support tool that helps a Medicare Part D plan analyst choose which prescriber-drug pairs to review first, up to the number their team can handle. Built with Hope Mutema and Weston Nyabeze on public CMS data for Washington, DC internal medicine prescribers; I was project manager and quality lead.
+
+- **Approach:** 2023 data predicts which of 10,278 pairs land in the top 10% of 2024 cost. Logistic regression and random forest were tested against a simple sort by 2023 cost, with prescriber-level bootstrap intervals and a fairness audit of records where CMS hides small patient counts.
+- **Outcome:** the model did not clearly beat the simple sort, so the tool ranks by the sort and shows the model only for comparison. It masks prescriber IDs, lets the analyst set the list length, shows newly high-cost pairs separately, and lists the 19.8% of 2024 spending it cannot score.
+
+`R` `Shiny` `caret` `randomForest` `Quarto`
+
 ### [AI Use Case Intake & Risk Check](https://github.com/LibertyKanojerera/ai-usecase-intake)
 
 An intake and risk review tool for AI use cases. A config-driven rubric maps to the NIST AI RMF and screens for EU AI Act exposure.
