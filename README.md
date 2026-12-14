@@ -36,8 +36,9 @@ A decision-support tool that helps a Medicare Part D plan analyst choose which p
 
 - **Approach:** 2023 data predicts which of 10,278 pairs land in the top 10% of 2024 cost. Logistic regression and random forest were tested against a simple sort by 2023 cost, with prescriber-level bootstrap intervals and a fairness audit of records where CMS hides small patient counts.
 - **Outcome:** the model did not clearly beat the simple sort, so the tool ranks by the sort and shows the model only for comparison. It masks prescriber IDs, lets the analyst set the list length, shows newly high-cost pairs separately, and lists the 19.8% of 2024 spending it cannot score.
+- **My technical work:** an R pipeline that rolls brand-level CMS rows up to prescriber-drug pairs with total-preservation checks; the coverage analysis against the national CMS file; the fairness audit that led us to drop a missing-data flag; paired bootstrap and equal-workload evaluation; and a Python script that recomputes every report figure from source.
 
-`R` `Shiny` `caret` `randomForest` `Quarto`
+`R` `Shiny` `caret` `randomForest` `Quarto` `Python`
 
 ### [AI Use Case Intake & Risk Check](https://github.com/LibertyKanojerera/ai-usecase-intake)
 
