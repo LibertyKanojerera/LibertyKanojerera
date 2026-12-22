@@ -6,7 +6,7 @@ I build data platforms people can trust: from source APIs and databases, through
 
 For sixteen years I built and ran the information systems behind Zimbabwe's national public health supply chains. That work included integrating four national systems over HL7/FHIR across 1,800+ health facilities, an eLMIS now used at 1,200 facilities, an ERP upgrade to Dynamics 365 Business Central, and the logistics software behind a program that won a Grand Prize in the inaugural USAID Science & Technology Pioneers Prize.
 
-I'm completing a STEM-designated **MS in Business Analytics & Artificial Intelligence** at American University's Kogod School of Business (December 2026). I also hold an MBA and a BSc in Electrical Engineering.
+I completed a STEM-designated **MS in Business Analytics & Artificial Intelligence** at American University's Kogod School of Business in December 2026. I also hold an MBA and a BSc in Electrical Engineering.
 
 - **Looking for:** data engineering, analytics engineering, AI/ML engineering and data or solutions architecture roles, especially in healthcare, life sciences, pharma and consulting
 - **Based in:** Arlington, VA (Washington, DC area)
